@@ -2,7 +2,20 @@
 
 Redmi K20 Pro（raphael / SM8150）的 6.18 内核源码整理。
 
-这不是官方内核，也不是稳定版。当前状态是 **实验性**：KSU 内建，WiFi 走 mainline ath10k SNOC + WCN3990，尚未实机验证。
+这不是官方内核，也不是稳定版。当前状态是 **实验性**：KSU 内建，WiFi 走 mainline ath10k SNOC + WCN3990，**未在真机上实测**。
+
+## 实测状态（重要）
+
+**未在真机上实测。**
+
+目前只完成了编译、打包和脚本语法检查，没有在 Redmi K20 Pro 上刷入验证。因此下面这些都还没有结论：
+
+- 能否正常开机
+- `ath10k` 是否 probe，WCN3990 固件能否加载
+- WiFi 能否扫描、连接
+- alpha5 的 ramdisk 固件注入在实机上是否生效
+
+不要按“已可用 / 已成功”传播。
 
 ## 它是什么
 
@@ -25,6 +38,7 @@ config/alpha4.config.reference    alpha4 实际构建配置，仅供参考
 ak3/                              AnyKernel3 刷机脚本
 scripts/fetch-firmware.sh         下载 WCN3990 固件（不进 Git）
 LICENSES/                         GPL-2.0、KernelSU、固件说明
+CREDITS.md                        来源与致谢
 ```
 
 ## 构建
@@ -58,6 +72,10 @@ git checkout 1afe39edb
 
 不需要再单独刷固件模块。刷前备份 boot。
 
+## 来源与致谢
+
+完整名单见 [CREDITS.md](CREDITS.md)。简单说：底包、设备驱动、KernelSU、固件和打包工具都来自上游，本项目主要做的是 raphael 适配、拼装和打包。
+
 ## 许可证
 
 - 内核代码：`GPL-2.0-only WITH Linux-syscall-note`，见 `COPYING` 和 `LICENSES/GPL-2.0`
@@ -71,6 +89,6 @@ git checkout 1afe39edb
 ## 状态
 
 - KSU：内建 `CONFIG_KSU=y`，不是 LKM/GKI
-- WiFi：驱动和固件已进包，未实机验证
-- 未验证开机稳定性
+- WiFi：驱动和固件已进包，**未在真机上实测**
+- 开机稳定性：**未在真机上实测**
 - 刷机有风险，先备份 boot
