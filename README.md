@@ -24,6 +24,7 @@ Redmi K20 Pro（raphael / SM8150）的 6.18 内核源码整理。
 - 底包：AOSP `kernel_common`，分支 `android17-6.18`，HEAD `1afe39edb`，版本 `6.18.0-rc6`
 - KSU：来自 `HeliumStudio-Dev/kernel_xiaomi_raphael` 的 `zundamon-evo-public`，HEAD `5c8542197`，复制到 `drivers/staging/kernelsu-legacy`
 - WiFi：mainline `ath10k` SNOC，不是 qcacld/ICNSS
+- 屏幕：DSI 参数来自 4.14 树；6.18 的 `panel-xiaomi-ea8076.c` 文件头 credit 是 Casey Connolly
 - 设备适配：raphael DTS、panel、touch、fingerprint、power supply 等
 
 所以叫「拼好树」：不是种的，是拼的。

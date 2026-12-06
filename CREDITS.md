@@ -12,7 +12,9 @@ Milk Frog 6.18「拼好树」主要枝干来自上游。下面按来源说明，
 ## 设备适配
 
 - `HeliumStudio-Dev/kernel_xiaomi_raphael`, branch `zundamon-evo-public`, HEAD `5c8542197`
-- raphael DTS、panel、touch、fingerprint、power supply 等文件的原始 copyright / SPDX 头保留在对应文件中
+- raphael DTS、touch、fingerprint、power supply 等文件的原始 copyright / SPDX 头保留在对应文件中
+- 屏幕 DSI 参数来自这棵 4.14 树的 `arch/arm64/boot/dts/qcom/dsi-panel-ss-fhd-ea8076-cmd.dtsi` 和 `dsi-panel-ss-fhd-ea8076-global-cmd.dtsi`；这是酷安致谢里那位 4.14 树作者的主要贡献
+- 6.18 的 DRM panel 驱动是 `drivers/gpu/drm/panel/panel-xiaomi-ea8076.c`，文件头写明 **Copyright (c) 2020 Casey Connolly**，由 `linux-mdss-dsi-panel-driver-generator` 从 vendor device tree 生成；vendor DT 部分版权归 The Linux Foundation。它和 4.14 树里的 DSI panel DTSI 不是同一个文件
 - 从其他仓库带入的文件，按原 commit 作者和原仓库标注；不把搬运写成原创
 
 ## KernelSU
