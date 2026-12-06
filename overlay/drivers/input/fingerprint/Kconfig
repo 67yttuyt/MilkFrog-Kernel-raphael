@@ -1,0 +1,11 @@
+menuconfig INPUT_FINGERPRINT
+	bool "Fingerprint sensor drivers"
+	depends on INPUT
+	help
+	  Say Y here to enable fingerprint sensor drivers.
+
+if INPUT_FINGERPRINT
+
+source "drivers/input/fingerprint/goodix_ta/Kconfig"
+
+endif

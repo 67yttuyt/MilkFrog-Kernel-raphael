@@ -1,0 +1,8 @@
+# QCA_CLD_WLAN is not part of the Milk Frog ath10k build.
+# This stub keeps drivers/staging/Kconfig parseable when qcacld source is omitted.
+config QCA_CLD_WLAN
+	tristate "QCA CLD WLAN (omitted from this tree)"
+	default n
+	help
+	  Placeholder. The released Milk Frog kernel uses mainline ath10k SNOC
+	  for WCN3990, not qcacld/ICNSS.

@@ -1,0 +1,1 @@
+savedcmd_ksu.ko := ld.lld -r -EL  -maarch64elf -z norelro --fatal-warnings -z noexecstack --build-id=sha1  -T /home/user/Doubao/chats/38455942913922306/kernel-6.18/build-out/scripts/module.lds -o ksu.ko ksu.o ksu.mod.o .module-common.o
